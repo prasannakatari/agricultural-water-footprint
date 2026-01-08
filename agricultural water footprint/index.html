@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaCrop Advisor - Smart Water Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="en">🌐 English</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+            <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+            <option value="mr">🇮🇳 मराठी (Marathi)</option>
+        </select>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <h1>AquaCrop Advisor</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="lang" key="home">Home</a></li>
+                <li><a href="#calculator" class="lang" key="calculator">Calculator</a></li>
+                <li><a href="#about" class="lang" key="about">About</a></li>
+                <li><a href="#crops" class="lang" key="crops">Crops</a></li>
+                <li><a href="#contact" class="lang" key="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="lang" key="hero_title">Smart Water Management for Sustainable Farming</h1>
+            <p class="lang" key="hero_subtitle">Calculate precise water requirements for your crops based on local conditions and save up to 40% water</p>
+            <a href="#calculator" class="cta-button lang" key="calculate_now">Calculate Water Needs</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Farm Irrigation">
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <h2 class="section-title lang" key="water_calculator">Water Requirement Calculator</h2>
+        <p class="section-subtitle lang" key="calculator_desc">Enter your farm details to get accurate water requirements</p>
+        
+        <div class="calculator-container">
+            <div class="input-form">
+                <div class="form-group">
+                    <label for="cropSelect" class="lang" key="crop_name">Select Crop</label>
+                    <select id="cropSelect">
+                        <option value="" class="lang" key="select_crop">Select a crop</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="seasonSelect" class="lang" key="season">Season</label>
+                    <select id="seasonSelect">
+                        <option value="" class="lang" key="select_season">Select season</option>
+                        <option value="kharif">Kharif (Monsoon)</option>
+                        <option value="rabi">Rabi (Winter)</option>
+                        <option value="zaid">Zaid (Summer)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="areaInput" class="lang" key="area">Farm Area (Acres)</label>
+                    <input type="number" id="areaInput" min="0.1" step="0.1" placeholder="e.g., 2.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="soilType" class="lang" key="soil_type">Soil Type</label>
+                    <select id="soilType">
+                        <option value="" class="lang" key="select_soil">Select soil type</option>
+                        <option value="clay">Clay</option>
+                        <option value="loamy">Loamy</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="silty">Silty</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="irrigationType" class="lang" key="irrigation_type">Irrigation Type</label>
+                    <select id="irrigationType">
+                        <option value="" class="lang" key="select_irrigation">Select irrigation method</option>
+                        <option value="drip">Drip Irrigation</option>
+                        <option value="sprinkler">Sprinkler Irrigation</option>
+                        <option value="flood">Flood Irrigation</option>
+                        <option value="manual">Manual Watering</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regionSelect" class="lang" key="region">Region/Climate</label>
+                    <select id="regionSelect">
+                        <option value="" class="lang" key="select_region">Select your region</option>
+                        <option value="tropical">Tropical (Hot & Humid)</option>
+                        <option value="arid">Arid (Hot & Dry)</option>
+                        <option value="temperate">Temperate (Moderate)</option>
+                        <option value="coastal">Coastal (High Humidity)</option>
+                    </select>
+                </div>
+
+                <button id="calculateBtn" class="calculate-button lang" key="calculate">Calculate Water Needs</button>
+                <button id="resetBtn" class="reset-button lang" key="reset">Reset Form</button>
+            </div>
+
+            <div class="result-container">
+                <div class="result-header">
+                    <h3 class="lang" key="water_report">Water Requirement Report</h3>
+                    <div class="report-date" id="reportDate"></div>
+                </div>
+                
+                <div class="result-content">
+                    <div class="placeholder-message">
+                        <i class="fas fa-calculator"></i>
+                        <p class="lang" key="placeholder_text">Fill the form and click "Calculate Water Needs" to see detailed water requirements</p>
+                    </div>
+                    
+                    <div id="detailedResults" style="display: none;">
+                        <div class="crop-info">
+                            <h4 id="selectedCropName"></h4>
+                            <div class="crop-details">
+                                <span id="cropSeason"></span>
+                                <span id="cropDuration"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="water-summary">
+                            <div class="summary-card">
+                                <i class="fas fa-tint"></i>
+                                <div>
+                                    <h5 class="lang" key="total_water">Total Water Required</h5>
+                                    <p id="totalWater" class="highlight"></p>
+                                </div>
+                            </div>
+                            <div class="summary-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <h5 class="lang" key="growing_period">Growing Period</h5>
+                                    <p id="growingPeriod"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="water-schedule">
+                            <h5 class="lang" key="irrigation_schedule">Recommended Irrigation Schedule</h5>
+                            <div id="scheduleTable"></div>
+                        </div>
+                        
+                        <div class="water-tips">
+                            <h5 class="lang" key="water_saving_tips">Water Saving Tips</h5>
+                            <ul id="waterTips"></ul>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button id="printBtn" class="action-btn"><i class="fas fa-print"></i> <span class="lang" key="print_report">Print Report</span></button>
+                            <button id="saveBtn" class="action-btn"><i class="fas fa-download"></i> <span class="lang" key="save_report">Save Report</span></button>
+                            <button id="shareBtn" class="action-btn"><i class="fas fa-share-alt"></i> <span class="lang" key="share">Share</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" id="chatbotWidget">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> <span class="lang" key="chatbot_title">Crop Assistant</span></h4>
+            <button id="closeChatbot"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages" id="chatMessages">
+                <div class="bot-message">
+                    <p class="lang" key="chatbot_welcome">👋 Hello! I'm your crop assistant. Ask me anything about water management, crops, or this calculator!</p>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Type your question..." class="lang" key="chat_placeholder">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+        <span class="lang" key="chatbot_help">Need Help?</span>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="lang" key="footer_about">AquaCrop Advisor</h3>
+                <p class="lang" key="footer_desc">Empowering farmers with smart water management tools for sustainable agriculture.</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="lang" key="quick_links">Quick Links</h3>
+                <ul>
+                    <li><a href="#calculator" class="lang" key="calculator">Calculator</a></li>
+                    <li><a href="#crops" class="lang" key="crop_library">Crop Library</a></li>
+                    <li><a href="#" class="lang" key="weather">Weather Forecast</a></li>
+                    <li><a href="#" class="lang" key="resources">Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 class="lang" key="contact_us">Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> support@aquacropadvisor.com</p>
+                <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="lang" key="copyright">© 2024 AquaCrop Advisor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
